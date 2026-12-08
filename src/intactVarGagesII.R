@@ -331,8 +331,8 @@ ggbase = ggplot(baseMarg, aes(x = .value, y = fct_rev(name), fill = eliCol)) +
   guides(fill = "none", slab_alpha = "none") +
   labs(x = "Effect size", y = "Variable") +
   theme_classic() +
-  facet_wrap(vars(component), ncol = 1, scales = "free_y")
-  #ggtitle("Baseflow")
+  facet_wrap(vars(component), ncol = 1, scales = "free_y")+
+  ggtitle("Baseflow")
 ggbase
 
 ## colors to match the map
@@ -548,8 +548,8 @@ ggDryArea = ggplot(dryAreaMarg, aes(x = .value, y = fct_rev(name), fill = eliCol
   guides(fill = "none", slab_alpha = "none") +
   labs(x = "Effect size", y = "Variable") +
   theme_classic() +
-  facet_wrap(vars(component), ncol = 1, scales = "free_y")#+
-  #ggtitle("Dry month/Area")
+  facet_wrap(vars(component), ncol = 1, scales = "free_y")+
+  ggtitle("Dry month/Area")
 
 
 
@@ -617,8 +617,8 @@ ggflash = ggplot(flashMarg, aes(x = .value, y = fct_rev(name), fill = eliCol)) +
   guides(fill = "none", slab_alpha = "none") +
   labs(x = "Effect size", y = "Variable") +
   theme_classic() +
-  facet_wrap(vars(component), ncol = 1, scales = "free_y")#+
-  #ggtitle("Flashiness")
+  facet_wrap(vars(component), ncol = 1, scales = "free_y")+
+  ggtitle("Flashiness")
 
 ### FLASHINESS WET ###
 
@@ -687,7 +687,7 @@ ggflashwet = ggplot(flashWetMarg, aes(x = .value, y = fct_rev(name), fill = eliC
   labs(x = "Effect size", y = "Variable") +
   theme_classic() +
   facet_wrap(vars(component), ncol = 1, scales = "free_y")#+
-  #ggtitle("Flashiness wet")
+  ggtitle("Flashiness wet")
 
 ## Q10-Q95/Area
 hist(df$q10q95area)
@@ -758,8 +758,8 @@ ggq10q95 = ggplot(q10q95Marg, aes(x = .value, y = fct_rev(name), fill = eliCol))
   guides(fill = "none", slab_alpha = "none") +
   labs(x = "Effect size", y = "Variable") +
   theme_classic() +
-  facet_wrap(vars(component), ncol = 1, scales = "free_y")#+
- # ggtitle("(Q10-Q95)/Area")
+  facet_wrap(vars(component), ncol = 1, scales = "free_y")+
+  ggtitle("(Q10-Q95)/Area")
 
 ## Max30/Area
 hist(df$max30area)
@@ -823,8 +823,8 @@ ggmax30 = ggplot(max30Marg, aes(x = .value, y = fct_rev(name), fill = eliCol)) +
   guides(fill = "none", slab_alpha = "none") +
   labs(x = "Effect size", y = "Variable") +
   theme_classic() +
-  facet_wrap(vars(component), ncol = 1, scales = "free_y")#+
-  #ggtitle("Max 30/Area")
+  facet_wrap(vars(component), ncol = 1, scales = "free_y")+
+  ggtitle("Max 30/Area")
 
 
 ### Some six panel plots ###
