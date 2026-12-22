@@ -274,6 +274,11 @@ min(df$baseflow)
 
 df$baseflowQ= df$baseflow + 0.000001
 
+## valid rows only for intactness
+df = df %>%
+  drop_na(intact_std)
+
+
 ## priors
 #priorsBASE= get_prior(baseflowQ~ snowfrac_std + clay_std + intact_std*eli_tau_std 
 priorsBASE= get_prior(baseflowQ~ snowfrac_std + clay_std + slope_std + intact_std*eli_tau_std 
@@ -303,7 +308,7 @@ modBASE = brm(baseflowQ ~ snowfrac_std  + clay_std + slope_std + intact_std*eli_
 summary(modBASE)
 #plot(modBASE)
 pp_check(modBASE)
-r2BASE = bayes_R2(modBASE, probs = c(0.055, 0.945)) 
+r2BASE = bayes_R2(modBASE, probs = c(0.055, 0.945)) ## 89% CI
 
 ## Marginal effects plot
 baseMarg <- modBASE%>%
@@ -377,8 +382,6 @@ modBASEgam = brm(baseflowQ ~ snowfrac_std  + clay_std + slope_std + intact_std*e
 
 summary(modBASEgam)
 
-
-
 ## Normal
 ## Compare with gamma
 ## priors
@@ -438,10 +441,8 @@ priorsBASEnoint = get_prior(baseflowQ ~ snowfrac_std + clay_std + slope_std + in
 
 priorsBASEnoint$prior[1:5] = "normal (0,1)"
 priorsBASEnoint$prior[10:11] = "normal (0,0.2)"
-#priorsBASEnoint$prior[9:10] = "normal (0,0.2)"
 
 
-## toy mod
 modBASEnoint = brm(baseflowQ ~ snowfrac_std  + clay_std + slope_std + intact_std + eli_tau_std 
            + (1|eco),
            data = df, 
@@ -956,3 +957,19 @@ dfFinal = dfFinal %>%
 
 table(dfFinal$ecoregion, dfFinal$eliCat)
 
+## distance from mesic veg observations to gage
+dist = read.csv("./data/gagesIIdist.csv")
+dist = dist %>%
+  filter(GAGE_ID %in% df$GAGE_ID)
+
+hist(dist$minGageDist)
+hist(dist$meanGageDist)
+hist(dist$maxGageDist)
+
+min_mean_max = function(x){
+  return(c(min(x), mean(x), max(x)))
+}
+
+minDist = min_mean_max(dist$minGageDist)
+meanDist = min_mean_max(dist$meanGageDist)
+maxDist= min_mean_max(dist$maxGageDist)
